@@ -79,25 +79,36 @@ rightHandUpper = \relative {
   <b d>8( <a c>) <b d>-.  <b d>8( <a c>) <b d>-. \voiceOne <b d>8( <a c>) <b d>-.  a( gs a |
   gs8 fs gs  a gs a  gs fs gs  a gs a |
   gs8 a b)  b( c d)  d( c b)  b(c d |
-  % TODO rewrite with the below in the left hand, lower staff
-  \hideNoteHead c8) s c'-.^\ms  s4 b8-.  s4 c8-.  s4 b8-. |
-  s4 c8-.  s4 c8-.  s4 bf!8-.  s4 a8-. |
-  s4 bf8-.  s4 a8-.  s4 bf8-.  s4 bf8-. |
-  s4 a8-.  s4 g8-.  s4 a8-.  s4 g8-. |
-  s4 a8-.  s4 a8-.  s4 bf8-.  s4 bf8-. |
+  <a c>8 b a  b c d  c b a  b c d |
+  c8 b c)~  c( b c  bf a g  a bf c |
+  bf8 a g  a bf c  bf a bf)~  bf_( a bf |
+  a8 g f  g a bf  a g f  g a bf |
+  \voiceFour a8 g a f e f  d cs d 
+  << 
+    { e4 d8) | } 
+    \new Voice { \voiceOne g8 g( f) | } 
+  >>
   
   \barNumberCheck 41
-  \oneVoice r8 <cs,, e>( <d f>  <e g>) q( <f a>~  q <g bf> <f a>  <e g> < d f> <cs e> |
+  \oneVoice r8 <cs e>( <d f>  <e g>) q( <f a>~  q <g bf> <f a>  <e g> < d f> <cs e> |
   <d f>8)d( e  f g a)  r8 <d bf'>( <c a'>  <bf g'>) q( <a f'>) |
   \clef bass c,,4( d8  e f g) \clef treble r <c' a'>( <bf g'>  <a f'>) q( <g e'>) |
   \clef bass bf,,4( c8  d e f) \clef treble r <bf' g'>( <a f'>  <g e'>) q( <f d'>) |
   \clef bass a,,4( b8  cs d e) \clef treble r <a' f'>( <g e'>  <f d'>) q( <e c'!>~ |
   q8) <d bf'>( <cs a'>  <d bf'> <cs a'> <d bf'>  <cs a'> <d bf'> <cs a'>  <d bf'> <cs a'> <d bf'> |
-  <cs a'>8 <d b'> <e cs'>~  q) <d b'>( <e cs'>  <f d'> <e cs'> <f d'>  \stemUp <g e'> <f d'> <g e'> |
+  <cs a'>8 <d b'> <e cs'>~  q) <d b'>^( <e cs'>  <f d'> <e cs'> <f d'>  \stemUp <g e'> <f d'> <g e'> |
   <a f'>8 <g e'> <a f'> \voiceOne g' a bf!~  bf a g~  g f e |
   
   \barNumberCheck 49
-  
+  d8 e f  e d cs  d cs d  e f g |
+  f8 e f  e d cs  d e f  e f g |
+  f8 e f  g a bf~  bf a g~  g f e |
+  f8 e f  g a bf~  bf a g~  g f e |
+  f8)( <e g> <f a>  <g bf>8) <bf cs>4(  d8 a) g(~  g f e |
+  f8 <e g> <f a>  <g bf>8) <bf cs>4(  d8 a) g(~  g f e |
+  d8) \oneVoice <f, a>( <e g>~  q <d f> <cs e>  d)\noBeam \clef bass <f, a>( <e g>~  q <d f> <cs e>  |
+  % 1st volta
+  d8)
 }
 
 rightHandLower = \relative {
@@ -133,23 +144,24 @@ rightHandLower = \relative {
   s2. f,4. f |
   e4. f e f |
   e4. e <e gs> e |
-  \voiceOne <a c>8_( b a  b c d  c b a  b c d |
-  c8 b c)~  c_( b c  bf a g  a bf c |
-  bf8 a g  a bf c  bf a bf)~  bf_( a bf |
-  a8 g f  g a bf  a g f  g a bf |
-  \voiceFour a8 g a f e f  d cs d 
-  << 
-    { e4 d8) | } 
-    \new Voice { \voiceOne g8 g( f) | } 
-  >>
+  e1.~ |
+  e4. d~ d2.~ |
+  d2.~ d4. c~ |
+  c1. |
+  s1. |
   
   \barNumberCheck 41
   s1.*7 |
-  s4. bf!4 cs8(  d4 e8  a, d cs |
+  s4. bf'!4 cs8(  d4 e8  a, d cs |
   
   \barNumberCheck 49
   a4.) bf( a2.) |
-  
+  d8( cs d bf4.  a) cs8( d e |
+  d4) a8(  bf4) cs8(  d4 e8  a,8 d cs |
+  d4) a8(  bf4) cs8(  d4 e8  a,8 d cs |
+  d2.~ d4) e8(~  e d cs |
+  d2.~ d4) e8(~  e d cs |
+  \hideNoteHead d8) s4 s4. s2. |
 }
 
 rightHand = {
@@ -178,11 +190,6 @@ leftHandUpper = \relative {
   \barNumberCheck 33
   s2. s4. f8-. f-. f-. |
   \repeat unfold 12 { e8-. } |
-  s1. |
-  \voiceUp e,1.~ |
-  e4. d~ d2.~ |
-  d2.~ d4. c~ |
-  c1. |
   
 }
 
@@ -238,14 +245,14 @@ leftHandLower = \relative {
   \voiceTwo d4. |
   d4. d d d |
   \oneVoice <d e>8( fs gs)  gs( a b)  b( a gs)  gs( fs e) |
-  \clef bass a,,4 s8  e4 s8  a4 s8 e4 s8 |
-  a4 s8  d,4 s8  g4 s8  d4 s8 |
-  a4 s8  d4 s8   g4 s8  c,4 s8 |
-  f4 s8  c4 s8  f4 s8  c4 s8 |
-  f4 s8  d4 s8  bf4 s8  g4 s8 |
+  \clef bass a,,4 \clef treble c''8-. \clef bass e,,,4 \clef treble b'''8-. \clef bass a,,4 \clef treble c''8-. \clef bass e,,,4 \clef treble b'''8-. |
+  \clef bass a,,4 \clef treble c''8-. \clef bass d,,,4 \clef treble c'''8-. \clef bass g,,4 \clef treble bf''!8-. \clef bass d,,,4 \clef treble a'''8-. |
+  \clef bass g,,4 \clef treble bf''8-. \clef bass d,,,4 \clef treble a'''8-. \clef bass g,,4 \clef treble bf''8-. \clef bass c,,,4 \clef treble bf'''8-. |
+  \clef bass f,,4 \clef treble a''8-. \clef bass c,,,4 \clef treble g'''8-. \clef bass f,,4 \clef treble a''8-. \clef bass c,,,4 \clef treble g'''8-. |
+  \clef bass f,,4 \clef treble a''8-. \clef bass d,,,4 \clef treble a'''8-. \clef bass bf,,,4 \clef treble bf'''8-. \clef bass g,,,4 \clef treble bf'''8-. |
   
   \barNumberCheck 41
-  a4. a a a |
+  \clef bass a,,,4. a a a |
   \clef treble r8 a'''( g  f e d) \clef bass g,,,4.( bf) |
   \clef treble r8 g'''( f  e d c) \clef bass f,,,4.( a) |
   \clef treble r8 f'''( e  d c bf) \clef bass e,,,4.( g) |
@@ -255,7 +262,15 @@ leftHandLower = \relative {
   d4 d'8  g,4 e'8  f,4 g8  a4 a,8 |
   
   \barNumberCheck 49
-  d4)
+  d4) \clef treble d'''8-. \clef bass g,,,4 \clef treble cs''8-. \clef bass d,,,4 \clef treble d'''8-. \clef bass e,,,4 \clef treble \once \omit Accidental cs'''8-. |
+  \clef bass d,,,4 \clef treble d'''8-. \clef bass g,,,4 \clef treble cs''8-. \clef bass d,,,4 \clef treble d'''8-. \clef bass e,,,4 \clef treble \once \omit Accidental cs'''8-. |
+  \clef bass d,,,4( d'8  bf a g  f4 g8  a4 a,8 |
+  d4) d'8(  bf a g  f4 g8  a4 a,8 |
+  d4) d'8(  g,4 e'8  f, d' g,  a4 a,8 |
+  d4) d'8(  g,4 e'8  f, d' g,  a4 a,8 |
+  d4) g8(  a4 a,8  d,4) g8(  a4 a,8 |
+  % 1st volta
+  d8)
 }
 
 leftHand = {
@@ -321,6 +336,13 @@ dynamics = {
   s4.\> s\p s2. |
   s1.\cresc |
   s4. s\< s2.\f |
+  
+  \barNumberCheck 49
+  s1.*2 |
+  s4 s8\< s4. s8 s4\> s s8\! |
+  s4.\< s4 s8\! s4.\> s4 s8\! |
+  s4.\< s8 s4\f s4.\> s4 s8\! |
+  s4.\< s8 s4\f s2. |
   
 }
 
