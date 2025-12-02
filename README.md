@@ -1,6 +1,6 @@
 # scarlatti-sonatas-k111-k120
 
-[LilyPond](https://lilypond.org/) engraving source files used to create Scarlatti's sonatas K101 through K110.
+[LilyPond](https://lilypond.org/) engraving source files used to create Scarlatti's sonatas K111 through K120.
 
 ## Creating the PDF and MIDI files
 
