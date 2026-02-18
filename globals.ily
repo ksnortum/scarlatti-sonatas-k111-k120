@@ -52,7 +52,7 @@
 \layout {
   \context {
     \Score
-    % TODO uncomment \omit BarNumber
+    \omit BarNumber
     \override Slur.details.free-head-distance = #0.75
     \override PhrasingSlur.details.free-head-distance = #0.75
     \override Stem.details.beamed-lengths = #'(3.5 3.9)
@@ -115,36 +115,10 @@ clefAfterBarLine =
 \once \override Score.BreakAlignment.break-align-orders = 
     #(make-vector 3 '(staff-bar clef key-signature))
 
-% moveClefUnderAfterGrace = 
-% \once \override Staff.Clef.X-extent =
-%   #(lambda (grob)
-%      (let* ((stc (ly:grob-property grob 'stencil))
-%             (ext (ly:stencil-extent stc X)))
-%        ; Add default BarLine extra-space to Clef (1.0)
-%        (ly:grob-set-property! grob 'extra-offset (cons (- (1+ (cdr ext))) 0))
-%        #f))
-
-% ffStentatoMarkup = \markup { ff \normal-text \large \italic stentato }
-% ffStentato = 
-%   \tweak self-alignment-X LEFT
-%   #(make-dynamic-script ffStentatoMarkup)
-
 #(define expect-warning-times (lambda args
    (for-each (lambda _ (apply ly:expect-warning (cdr args)))
              (iota (car args)))))
 % Usage: #(expect-warning-times 4 "omitting tuplet bracket")
-
-% parenLeft =
-% \once\override Parentheses.stencils =
-% #(grob-transformer 'stencils
-%                     (lambda (grob stils)
-%                       (list (first stils) empty-stencil)))
-% 
-% parenRight =
-% \once\override Parentheses.stencils =
-% #(grob-transformer 'stencils
-%                     (lambda (grob stils)
-%                       (list empty-stencil (second stils))))
 
 startParenthesis = {
   \once \override Parentheses.stencils = #(lambda (grob)
@@ -169,25 +143,10 @@ endParenthesis = {
 %   < f \parenthesize \tweak font-size #-1 f, >2
 % }
 
-% pocoCrescMarkup = \markup \large \italic "poco cresc."
-% pocoCresc =
-%   #(make-music 'CrescendoEvent 'span-direction START 'span-type 'text
-%                'span-text pocoCrescMarkup)
-
-% crescNoDotMarkup = \markup \large \italic cresc
-% crescNoDot =
-%   #(make-music 'CrescendoEvent 'span-direction START 'span-type 'text
-%                'span-text crescNoDotMarkup)
-
 crescWOMarkup = \markup \large \italic \whiteout \pad-markup #0.25 cresc.
 crescWO =
   #(make-music 'CrescendoEvent 'span-direction START 'span-type 'text
                'span-text crescWOMarkup)
-
-% dimERallMarkup = \markup \large \italic "dim. e rall."
-% dimERall = 
-%   #(make-music 'DecrescendoEvent 'span-direction START 'span-type 'text
-%                'span-text dimERallMarkup)
 
 staffUp   = \change Staff = "upper"
 staffDown = \change Staff = "lower"
@@ -204,10 +163,6 @@ voiceDown = {
   \change Staff = "lower"
   \voiceThree 
 }
-% oneVoiceUp = {
-%   \change Staff = "upper"
-%   \oneVoice
-% }
 
 hideNoteHead = \once {
   \omit Stem
@@ -242,24 +197,8 @@ osp =
 %% Usage:
 %
 % \relative c'' {
-%   \offsetPositions #'(0 . 2)
+%   \osp #'(0 . 2)
 %   c4( c, d2)
-% }
-
-% moveLeftParen = 
-% #(define-music-function (offset) (number?)
-%   #{
-%     \once \override Parentheses.stencils =
-%       #(grob-transformer 'stencils
-%         (lambda (grob orig)
-%           (cons (ly:stencil-translate-axis (car orig) offset X) (cdr orig))))
-%   #})
-% %% Usage: \moveLeftParen -1.25 \parenthesize e4
-
-% beamEighthNotes.24 = {
-%   \set Staff.beamExceptions = \beamExceptions { 16[ 16 16 16] }
-%   \set Staff.baseMoment = #(ly:make-moment 1/8)
-%   \set Staff.beatStructure = 4,0
 % }
 
 beamQuarterNotes.22 = {
@@ -267,18 +206,6 @@ beamQuarterNotes.22 = {
   \set Staff.baseMoment = #(ly:make-moment 1/4)
   \set Staff.beatStructure = 1,1,1,1
 }
-
-% beamEighthNotes.38 = {
-%   \set Voice.beamExceptions = #'()
-%   \set Voice.baseMoment = #(ly:make-moment 1/8)
-%   \set Voice.beatStructure = 1,1,1
-% }
-
-% revertBeaming = {
-%   \unset Staff.beamExceptions
-%   \unset Staff.baseMoment
-%   \unset Staff.beatStructure
-% }
 
 % Subdivide beams
 % e.g.: a32 \sdb2 b a b
@@ -291,38 +218,9 @@ sdb = #(define-music-function
      \set stemLeftBeamCount = #n
    #})
 
-% % Subdivide beams, define both sides
-% % e.g.: a32 \sdbII 2 1 b a b
-% sdbII = #(define-music-function
-%    (x y m)
-%    (integer? integer? ly:music?)
-%    #{ 
-%      \set stemRightBeamCount = #x
-%      #m
-%      \set stemLeftBeamCount = #y
-%    #})
-
-strictSpacingOn = {
-  \override Score.SpacingSpanner.strict-note-spacing = ##t
-  \newSpacingSection
-}
-strictSpacingOff = {
-  \override Score.SpacingSpanner.strict-note-spacing = ##f
-  \newSpacingSection
-}
-
-% accidentalOverTrill = \once {
-%   \override TextScript.script-priority = -50
-%   \override Script.script-priority = -100
-% }
-
 trillBelow = \tweak Script.script-priority #-100 \etc
 insideSlur = \tweak avoid-slur #'inside \etc
 noPriority = \tweak outside-staff-priority ##f \etc
-
-% clefAfterBarLine = 
-%   \once \override Score.BreakAlignment.break-align-orders = 
-%     #(make-vector 3 '(staff-bar clef))
 
 %
 % Markup
@@ -334,22 +232,5 @@ trillSharp = \markup \teeny \concat { " " \sharp }
 md = \markup \large \italic \halign #-0.4 m.d.
 ms = \markup \large \italic \halign #-0.2 m.s.
 veloce = \markup \large \italic veloce
-% crescMarkup = \markup \large \italic cresc.
-% dimMarkup = \markup \large \italic dim.
-% pesante = \markup \large \italic pesante
-% rallAPocoAPoco = 
-%   \markup \large \italic \whiteout \pad-markup #0.25 "rall. a poco a poco"
-% pocoRit = \markup \large \italic "poco rit."
 rall = \markup \large \italic rall.
-% rit = \markup \large \italic rit.
-% aTempo = \markup \large \italic "a tempo"
-% dimERall = \markup \large \italic "dim. e rall."
-% pocoStent = \markup \large \italic "poco stent."
-% nonLegato = \markup \large \italic "non legato"
-% pocoMenoMosso = 
-%   \markup \large \italic \whiteout \pad-markup #0.25 "poco meno mosso"
-% pesante = \markup \large \italic pesante
 sempreF = \markup { \large \italic sempre \dynamic f }
-% scherzando = \markup \large\italic scherzando
-% sfMarkup = \markup \dynamic sf
-% ppMarkup = \markup \dynamic pp
