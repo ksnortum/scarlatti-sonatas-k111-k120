@@ -9,11 +9,6 @@
   source = "https://ks15.imslp.org/files/imglnks/usimg/9/9b/IMSLP626902-PMLP335915-Sonata_K._120_(as_L._215).pdf"
 }
 
-% TODO remove me
-\paper {
-  min-systems-per-page = 0
-}
-
 %
 % Positions and shapes
 %
