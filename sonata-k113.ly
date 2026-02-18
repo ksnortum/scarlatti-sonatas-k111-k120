@@ -650,6 +650,7 @@ tempi = {
     
     \barNumberCheck 65
     s1*4 |
+    \set Score.tempoHideNote = ##t
     \tempo 2 = 112 s4 \tempo 2 = 104 s \tempo 2 = 96 s2 |
   }
   \repeat volta 2 {

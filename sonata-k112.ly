@@ -498,6 +498,7 @@ tempi = {
     }
   }
   \repeat volta 2 {
+    \set Score.tempoHideNote = ##t
     \tempo 4. = 63
     s4.*4 |
     
