@@ -3,6 +3,8 @@
 \version "2.24.0"
 \include "globals.ily"
 
+#(expect-warning-times 8 "cyclic dependency")
+
 \header { 
   title = "Sonata in C minor"
   opus = "K.115"

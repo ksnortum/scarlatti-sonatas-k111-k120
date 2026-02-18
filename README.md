@@ -28,9 +28,9 @@ If you want to print bar numbers over the first measure of every system, open th
 
 The MIDI file for Sonata K111 has a problem.  Because of a bug in the `articulate.ly` file, some of the notes in a prall will hang on as if the sustain pedal had been depressed.  There is currently no workaround.
 
-## Programming error
+## Programming errors
 
-Sonata K115 will print several "programming errors" when compiled.  These come from a bug in LilyPond that is not addressed yet.  They don't affect the output and can be ignored.
+In sonata K115, I have suppressed several "programming error" warnings when compiling the piece.  These come from a bug in LilyPond that is not addressed yet.  They don't affect the output and can be ignored.
 
 ## Thanks
 
